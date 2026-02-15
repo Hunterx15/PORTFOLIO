@@ -45,7 +45,7 @@ const projects = [
       { icon: Users, text: "Real-time interview coordination" },
     ],
     github: "https://github.com/Hunterx15/INVIZIO",
-    live: "https://invizio-uvcd8.sevalla.app",
+    live: "https://invizio-jzbi.onrender.com",
     color: "from-blue-500/20 to-cyan-500/20",
     accent: "bg-blue-500",
   },
