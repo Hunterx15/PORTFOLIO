@@ -101,7 +101,7 @@ export function Projects() {
           </div>
 
           {/* ✅ ONLY ADDITION: items-stretch */}
-          <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+          <div className="grid lg:grid-cols-3 gap-8 items-stretch">
             {projects.map((project, index) => (
               <motion.div
                 key={project.title}

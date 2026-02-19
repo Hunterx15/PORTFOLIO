@@ -73,7 +73,7 @@ export function About() {
               <p className="text-lg text-muted-foreground leading-relaxed">
                 With expertise in <span className="text-foreground font-medium">Node.js, React, and modern databases</span>, 
                 I create production-grade applications with clean architecture and secure authentication. 
-                My passion for DSA has led me to solve <span className="text-foreground font-medium">500+ algorithmic problems</span> across 
+                My passion for DSA has led me to solve <span className="text-foreground font-medium">600+ algorithmic problems</span> across 
                 multiple competitive platforms.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
@@ -112,7 +112,7 @@ export function About() {
                   
                   <div className="flex items-center justify-between pt-4 border-t border-border">
                     <span className="text-sm text-muted-foreground">CGPA</span>
-                    <span className="text-2xl font-bold text-gradient">9.22</span>
+                    <span className="text-2xl font-bold text-gradient">9.14</span>
                   </div>
                 </div>
 

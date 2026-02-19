@@ -60,7 +60,7 @@ export function Hero() {
             >
               Backend & Full-Stack Developer passionate about building scalable systems, 
               solving complex problems, and crafting elegant code. 
-              <span className="text-foreground font-medium"> 500+ DSA problems solved.</span>
+              <span className="text-foreground font-medium"> 600+ DSA problems solved.</span>
             </motion.p>
 
             <motion.div
@@ -131,24 +131,7 @@ export function Hero() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              
-              {/* Floating badges */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.8 }}
-                className="absolute -top-4 -right-4 px-4 py-2 glass rounded-full text-sm font-mono"
-              >
-                500+ Problems
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1 }}
-                className="absolute -bottom-4 -left-4 px-4 py-2 glass rounded-full text-sm font-mono"
-              >
-                CGPA: 9.22
-              </motion.div>
+            
             </div>
           </motion.div>
         </div>

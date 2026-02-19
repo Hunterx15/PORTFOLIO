@@ -3,41 +3,67 @@ import { useRef } from "react";
 
 const skillCategories = [
   {
-    title: "Programming Languages",
-    skills: ["C", "C++", "Python", "JavaScript"],
+    title: "Languages",
+    skills: ["C", "C++", "JavaScript", "TypeScript", "Python"],
     color: "from-blue-500 to-cyan-500",
   },
   {
     title: "Frontend",
-    skills: ["HTML", "CSS", "React.js", "Next.js", "Tailwind CSS", "Redux Toolkit"],
+    skills: [
+      "React.js",
+      "Next.js",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3"
+    ],
     color: "from-cyan-500 to-teal-500",
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express.js", "Flask", "REST APIs"],
+    skills: [
+      "Node.js",
+      "Express.js",
+      "RESTful APIs",
+      "Authentication & Authorization",
+      "WebSockets"
+    ],
     color: "from-teal-500 to-green-500",
   },
   {
-    title: "Databases",
-    skills: ["MongoDB", "PostgreSQL", "MySQL", "Redis"],
+    title: "Databases & Caching",
+    skills: [
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+      "Redis"
+    ],
     color: "from-green-500 to-emerald-500",
   },
   {
-    title: "AI / ML",
-    skills: ["NumPy", "pandas", "scikit-learn", "TensorFlow", "Google Gemini API"],
+    title: "Tools & Platforms",
+    skills: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "VS Code",
+      "Vercel",
+      "Render"
+    ],
     color: "from-emerald-500 to-teal-500",
   },
   {
-    title: "Tools & Systems",
-    skills: ["Linux", "Git", "GitHub", "Postman", "VS Code", "Vercel", "Render", "Cloudinary", "Clerk"],
-    color: "from-teal-500 to-cyan-500",
-  },
-  {
-    title: "Core Expertise",
-    skills: ["DSA", "OOP", "System Design", "Authentication & Security", "Performance Optimization"],
-    color: "from-cyan-500 to-blue-500",
-  },
-];
+    title: "Core Computer Science",
+    skills: [
+      "Data Structures & Algorithms",
+      "Operating Systems",
+      "DBMS",
+      "Object-Oriented Programming"
+    ],
+    color: "from-teal-500 to-blue-500",
+  }
+]
+
 
 export function Skills() {
   const ref = useRef(null);
@@ -81,7 +107,7 @@ export function Skills() {
           </div>
 
           {/* Skills Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
             {skillCategories.map((category, categoryIndex) => (
               <motion.div
                 key={category.title}
