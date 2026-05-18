@@ -5,23 +5,23 @@ import { Trophy, Target, Zap, ExternalLink } from "lucide-react";
 const platforms = [
   {
     name: "Codeforces",
-    rating: "1300+ (Pupil)",
+    rating: "1520(MAX) (Specialist)",
     handle: "@Hunterx15",
     url: "https://codeforces.com/profile/Hunterx15",
     color: "from-blue-500 to-indigo-600",
-    problems: "300+ Problems",
+    problems: "350+ Problems",
   },
   {
     name: "LeetCode",
-    rating: "1650+",
+    rating: "1997(MAX) (Knight)",
     handle: "@SherapInShadow",
     url: "https://leetcode.com/u/SherapInShadow",
     color: "from-amber-500 to-orange-500",
-    problems: "200+ Problems",
+    problems: "450+ Problems",
   },
   {
     name: "CodeChef",
-    rating: "1450+ (2★)",
+    rating: "1689(MAX) (3★)",
     handle: "@sherapinshadow",
     url: "https://www.codechef.com/users/sherapinshadow",
     color: "from-orange-600 to-red-500",
@@ -39,17 +39,17 @@ const platforms = [
     name: "Codolio",
     rating: "Profile",
     handle: "@IgakcZLT",
-    url: "https://codolio.com/profile/IgakcZLT",
+    url: "https://codolio.com/profile/hunterx_15",
     color: "from-purple-500 to-violet-500",
-    problems: "600+ Problems",
+    problems: "1000+ Problems",
   },
 ];
 
 const stats = [
-  { icon: Target, value: "600+", label: "Problems Solved" },
-  { icon: Trophy, value: "1450+", label: "CodeChef Rating (2★)" },
-  { icon: Trophy, value: "Pupil(1300+)", label: "Codeforces Rating" },
-  { icon: Zap, value: "1650+", label: "LeetCode Rating" },
+  { icon: Target, value: "1000+", label: "Problems Solved" },
+  { icon: Trophy, value: "1689(MAX)", label: "CodeChef Rating (3★)" },
+  { icon: Trophy, value: "Specialist(1520(MAX))", label: "Codeforces Rating" },
+  { icon: Zap, value: "1997(MAX)", label: "LeetCode Rating" },
 ];
 
 export function Competitive() {

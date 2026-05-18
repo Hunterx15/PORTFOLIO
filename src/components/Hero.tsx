@@ -60,7 +60,7 @@ export function Hero() {
             >
               Backend & Full-Stack Developer passionate about building scalable systems, 
               solving complex problems, and crafting elegant code. 
-              <span className="text-foreground font-medium"> 600+ DSA problems solved.</span>
+              <span className="text-foreground font-medium"> 1000+ DSA problems solved.</span>
             </motion.p>
 
             <motion.div
