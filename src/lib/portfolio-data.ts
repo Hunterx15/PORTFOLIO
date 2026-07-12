@@ -117,8 +117,9 @@ export const SKILLS: { category: string; items: string[] }[] = [
 ];
 
 export const ACHIEVEMENTS = [
-  "LeetCode Knight — Max 2086 (Top 1.65%), 1000+ problems, Global Rank 407 in Weekly 500",
+  "LeetCode Knight — Max 2086 (Top 1.65%), 600+ problems, Global Rank 407 in Weekly 500",
   "CodeChef 4★ — Max 1810, Global Rank 98 in Starters 238",
   "Codeforces Specialist — Max 1563, Global Rank 1357 in Edu Round 189",
+  "Solved 1000+ Data Structures, Algorithms & Competitive Programming problems across LeetCode, Codeforces, CodeChef, and other coding platforms",
   "SGPA 9.91 in 4th semester",
 ];

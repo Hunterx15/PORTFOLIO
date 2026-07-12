@@ -208,7 +208,7 @@ function Hero() {
         <MetricCard
           label="Problems solved"
           value={leet.data?.solved ? `${leet.data.solved}+` : "1000+"}
-          sub="LeetCode"
+          sub="DSA & CP"
         />
         <MetricCard
           label="GitHub"
