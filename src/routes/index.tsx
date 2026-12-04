@@ -6,19 +6,26 @@ import {
   Github,
   Linkedin,
   Mail,
+  Phone,
   FileDown,
   Copy,
   Check,
   Star,
   GitFork,
+  BookOpen,
+  Briefcase,
+  Code2,
 } from "lucide-react";
 import {
   PROFILE,
   EDUCATION,
+  EXPERIENCE,
+  PUBLICATIONS,
   PROJECTS,
   SKILLS,
   ACHIEVEMENTS,
   type Project,
+  type ProjectCategory,
 } from "@/lib/portfolio-data";
 import {
   useLeetCode,
@@ -33,10 +40,11 @@ export const Route = createFileRoute("/")({
 
 const NAV = [
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "research", label: "Research" },
   { id: "stack", label: "Stack" },
   { id: "cp", label: "Competitive" },
-  { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -48,7 +56,9 @@ function Portfolio() {
       <main className="mx-auto max-w-5xl px-6 pt-28 pb-24 sm:px-8">
         <Hero />
         <About />
+        <Experience />
         <Projects />
+        <Research />
         <TechStack />
         <Competitive />
         <Achievements />
@@ -102,7 +112,9 @@ function Nav() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="mx-auto mt-4 flex max-w-5xl items-center justify-between rounded-full border border-border/70 bg-background/60 px-4 py-2 backdrop-blur-xl sm:px-5">
         <a href="#top" className="flex items-center gap-2 text-sm font-medium tracking-tight">
-          <span className="grid h-6 w-6 place-items-center rounded-md bg-primary/15 font-mono text-[10px] text-primary">PJ</span>
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-primary/15 font-mono text-[10px] text-primary">
+            PJ
+          </span>
           <span className="hidden sm:inline">Pankaj Jangid</span>
         </a>
         <nav className="hidden items-center gap-1 md:flex">
@@ -151,7 +163,7 @@ function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 opacity-75" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
-          Available for 2026 & 2027 Internships | Full-Time Roles (2027)
+          Available for 2027 Full-Time Software Engineering Roles &amp; Internships
         </span>
       </motion.div>
 
@@ -199,17 +211,13 @@ function Hero() {
       </motion.div>
 
       <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <MetricCard label="CGPA" value={EDUCATION.cgpa} sub="/ 10" />
+        <MetricCard label="CGPA" value={EDUCATION.cgpa} sub="/ 10.0" />
         <MetricCard
           label="LeetCode"
           value={leet.data?.rating ? String(leet.data.rating) : "2086"}
-          sub={leet.isLoading ? "loading…" : "max rating"}
+          sub={leet.isLoading ? "loading…" : "peak · Knight"}
         />
-        <MetricCard
-          label="Problems solved"
-          value={leet.data?.solved ? `${leet.data.solved}+` : "1000+"}
-          sub="DSA & CP"
-        />
+        <MetricCard label="Problems solved" value="1,300+" sub="LC · CC · CF" />
         <MetricCard
           label="GitHub"
           value={gh.data?.repos ? String(gh.data.repos) : "—"}
@@ -262,38 +270,142 @@ function About() {
   return (
     <Section id="about" eyebrow="01 / About" title="Engineering mindset">
       <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-        I build backends that behave well under pressure — measured latency, honest error handling,
-        and infrastructure that doesn't hide surprises. I care about clean data flow, cache invariants,
-        and shipping systems small teams can reason about. Currently studying CSE at IIIT Ranchi and
-        practicing competitive programming daily.
+        I build reliable backends and full-stack platforms that hold up under load — from reverse
+        proxies and online judges to semantic AI search and in-engine analytics. Alongside
+        interning at Amdox Technologies and publishing LLM prompting research at ICIIS 2026, I
+        serve as a TAP Coordinator at IIIT Ranchi and compete regularly in algorithmic contests.
       </p>
       <dl className="mt-6 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
         <div className="rounded-xl border border-border/70 bg-surface/50 p-4">
           <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Education</dt>
           <dd className="mt-1 font-medium">{EDUCATION.school}</dd>
-          <dd className="mt-0.5 text-xs text-muted-foreground">{EDUCATION.degree}</dd>
+          <dd className="mt-0.5 text-xs text-muted-foreground">
+            {EDUCATION.degree} · {EDUCATION.period}
+          </dd>
         </div>
         <div className="rounded-xl border border-border/70 bg-surface/50 p-4">
           <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Focus</dt>
-          <dd className="mt-1 font-medium">Distributed systems, APIs</dd>
-          <dd className="mt-0.5 text-xs text-muted-foreground">Node.js · Postgres · Redis · Docker</dd>
+          <dd className="mt-1 font-medium">Systems, Full-Stack &amp; AI</dd>
+          <dd className="mt-0.5 text-xs text-muted-foreground">
+            Node.js · React · Postgres · Redis · Docker
+          </dd>
         </div>
         <div className="rounded-xl border border-border/70 bg-surface/50 p-4">
-          <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Based in</dt>
-          <dd className="mt-1 font-medium">{PROFILE.location}</dd>
-          <dd className="mt-0.5 text-xs text-muted-foreground">Open to remote & relocation</dd>
+          <dt className="text-[11px] uppercase tracking-wider text-muted-foreground">Leadership</dt>
+          <dd className="mt-1 font-medium">TAP Coordinator, IIIT Ranchi</dd>
+          <dd className="mt-0.5 text-xs text-muted-foreground">
+            Campus drives &amp; recruiter coordination
+          </dd>
         </div>
       </dl>
     </Section>
   );
 }
 
-/* ---------- Projects ---------- */
-function Projects() {
+/* ---------- Experience ---------- */
+function Experience() {
   return (
-    <Section id="projects" eyebrow="02 / Projects" title="Selected work">
+    <Section id="experience" eyebrow="02 / Experience" title="Where I've worked">
       <div className="grid gap-4">
-        {PROJECTS.map((p) => (
+        {EXPERIENCE.map((exp) => (
+          <motion.article
+            key={`${exp.company}-${exp.role}`}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4 }}
+            className="rounded-2xl border border-border/70 bg-surface/40 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="grid h-9 w-9 place-items-center rounded-lg border border-border/70 bg-surface text-primary">
+                  <Briefcase size={15} />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight">{exp.role}</h3>
+                  <p className="text-xs text-muted-foreground">{exp.company}</p>
+                </div>
+              </div>
+              <span className="rounded-full border border-border/70 bg-background/40 px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                {exp.period}
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:max-w-md">
+              {exp.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="rounded-lg border border-border/60 bg-background/40 px-3 py-2"
+                >
+                  <div className="font-mono text-sm font-semibold text-foreground">{m.value}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              {exp.highlights.map((h) => (
+                <li key={h} className="flex gap-2">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-border/60 pt-4">
+              {exp.stack.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-md border border-border/60 bg-background/30 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------- Projects ---------- */
+const PROJECT_FILTERS: ("All" | ProjectCategory)[] = ["All", "Systems", "AI & ML", "Full-Stack"];
+
+function Projects() {
+  const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
+  const visible =
+    filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+
+  return (
+    <Section id="projects" eyebrow="03 / Projects" title="Selected work">
+      <div className="mb-5 flex flex-wrap gap-1.5">
+        {PROJECT_FILTERS.map((f) => {
+          const count =
+            f === "All"
+              ? PROJECTS.length
+              : PROJECTS.filter((p) => p.category === f).length;
+          const active = filter === f;
+          return (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                active
+                  ? "border-primary/40 bg-primary/12 text-primary"
+                  : "border-border/70 bg-surface/40 text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {f} <span className="ml-1 font-mono text-[10px] opacity-75">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-4">
+        {visible.map((p) => (
           <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
@@ -318,7 +430,17 @@ function ProjectCard({ project }: { project: Project }) {
               {project.name[0]}
             </div>
             <div>
-              <h3 className="text-base font-semibold tracking-tight">{project.name}</h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-semibold tracking-tight">{project.name}</h3>
+                {project.featured && (
+                  <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-mono text-[10px] text-primary">
+                    Featured
+                  </span>
+                )}
+                <span className="rounded-full border border-border/60 bg-background/40 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                  {project.category}
+                </span>
+              </div>
               <p className="text-xs text-muted-foreground">{project.tagline}</p>
             </div>
           </div>
@@ -328,19 +450,21 @@ function ProjectCard({ project }: { project: Project }) {
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            aria-label="GitHub"
-            className="rounded-md border border-border/70 p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            aria-label={`${project.name} GitHub`}
+            className="inline-flex items-center gap-1 rounded-md border border-border/70 px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
           >
-            <Github size={14} />
+            <Github size={13} /> Code
           </a>
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-surface/60 px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface-elevated"
-          >
-            Live <ArrowUpRight size={12} />
-          </a>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-surface/60 px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-surface-elevated"
+            >
+              Live <ArrowUpRight size={12} />
+            </a>
+          )}
         </div>
       </div>
 
@@ -393,10 +517,70 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
+/* ---------- Research ---------- */
+function Research() {
+  return (
+    <Section id="research" eyebrow="04 / Research" title="Publications">
+      <div className="grid gap-4">
+        {PUBLICATIONS.map((pub) => (
+          <motion.article
+            key={pub.title}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4 }}
+            className="rounded-2xl border border-border/70 bg-surface/40 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border/70 bg-surface text-primary">
+                  <BookOpen size={15} />
+                </div>
+                <div>
+                  <h3 className="text-base font-semibold tracking-tight">{pub.title}</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    Empirical study on causal LLM prompt repetition &amp; token efficiency
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">
+                {pub.venue}
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:max-w-md">
+              {pub.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="rounded-lg border border-border/60 bg-background/40 px-3 py-2"
+                >
+                  <div className="font-mono text-sm font-semibold text-foreground">{m.value}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <ul className="mt-4 space-y-2 border-t border-border/60 pt-4 text-sm text-muted-foreground">
+              {pub.highlights.map((h) => (
+                <li key={h} className="flex gap-2">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 /* ---------- Stack ---------- */
 function TechStack() {
   return (
-    <Section id="stack" eyebrow="03 / Stack" title="Tools I reach for">
+    <Section id="stack" eyebrow="05 / Stack" title="Technical skills">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {SKILLS.map((s) => (
           <div key={s.category} className="rounded-xl border border-border/70 bg-surface/50 p-4">
@@ -427,37 +611,37 @@ function Competitive() {
   const repos = useGithubRepos();
 
   return (
-    <Section id="cp" eyebrow="04 / Competitive" title="Live ratings & activity">
+    <Section id="cp" eyebrow="06 / Competitive" title="Live ratings & activity">
       <div className="grid gap-3 md:grid-cols-3">
         <StatCard
           title="LeetCode"
           handle={PROFILE.leetcode}
-          href={`https://leetcode.com/u/SherapInShadow`}
+          href="https://leetcode.com/u/SherapInShadow"
           rows={[
-            { k: "Rating", v: leet.data?.rating ?? "2086" },
-            { k: "Solved", v: leet.data?.solved ?? "600+" },
-            { k: "Rank", v: leet.data?.ranking ? leet.data.ranking.toLocaleString() : "Knight" },
+            { k: "Peak rating", v: leet.data?.rating ? Math.max(leet.data.rating, 2086) : 2086 },
+            { k: "Solved", v: leet.data?.solved ?? "700+" },
+            { k: "Badge", v: "Knight (Top 1.65%)" },
           ]}
           loading={leet.isLoading}
         />
         <StatCard
           title="Codeforces"
           handle={PROFILE.codeforces}
-          href={`https://codeforces.com/profile/Hunterx15`}
+          href="https://codeforces.com/profile/Hunterx15"
           rows={[
             { k: "Rating", v: cf.data?.rating ?? "—" },
-            { k: "Max", v: cf.data?.maxRating ?? 1563 },
-            { k: "Rank", v: cf.data?.rank ?? "specialist" },
+            { k: "Max", v: cf.data?.maxRating ? Math.max(cf.data.maxRating, 1566) : 1566 },
+            { k: "Rank", v: cf.data?.rank ?? "Specialist" },
           ]}
           loading={cf.isLoading}
         />
         <StatCard
           title="CodeChef"
           handle={PROFILE.codechef}
-          href={`https://www.codechef.com/users/sherapinshadow`}
+          href="https://www.codechef.com/users/sherapinshadow"
           rows={[
             { k: "Stars", v: "4★" },
-            { k: "Max", v: 1810 },
+            { k: "Peak rating", v: 1814 },
             { k: "Best rank", v: "98" },
           ]}
         />
@@ -467,7 +651,9 @@ function Competitive() {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <div className="text-sm font-medium">Recent GitHub activity</div>
-            <div className="text-xs text-muted-foreground">Top public repositories, live from GitHub API</div>
+            <div className="text-xs text-muted-foreground">
+              Top public repositories, live from GitHub API
+            </div>
           </div>
           <a
             href={PROFILE.githubUrl}
@@ -490,25 +676,42 @@ function Competitive() {
               <div className="flex items-center justify-between">
                 <div className="font-mono text-sm text-foreground">{r.name}</div>
                 <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-                  <span className="inline-flex items-center gap-1"><Star size={11} />{r.stargazers_count}</span>
-                  <span className="inline-flex items-center gap-1"><GitFork size={11} />{r.forks_count}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Star size={11} />
+                    {r.stargazers_count}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <GitFork size={11} />
+                    {r.forks_count}
+                  </span>
                 </div>
               </div>
               {r.description && (
                 <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{r.description}</p>
               )}
               {r.language && (
-                <div className="mt-2 text-[10px] font-mono uppercase tracking-wider text-primary/80">{r.language}</div>
+                <div className="mt-2 font-mono text-[10px] uppercase tracking-wider text-primary/80">
+                  {r.language}
+                </div>
               )}
             </a>
           ))}
-          {repos.isLoading && Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-16 animate-pulse rounded-lg border border-border/60 bg-background/20" />
-          ))}
+          {repos.isLoading &&
+            Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-16 animate-pulse rounded-lg border border-border/60 bg-background/20"
+              />
+            ))}
         </div>
         <div className="mt-4 text-xs text-muted-foreground">
           Full aggregated profile on{" "}
-          <a href={PROFILE.codolio} target="_blank" rel="noreferrer" className="text-primary hover:opacity-80">
+          <a
+            href={PROFILE.codolio}
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary hover:opacity-80"
+          >
             Codolio ↗
           </a>
         </div>
@@ -544,7 +747,10 @@ function StatCard({
       <div className="mt-0.5 font-mono text-[11px] text-muted-foreground">@{handle}</div>
       <div className="mt-4 space-y-2">
         {rows.map((r) => (
-          <div key={r.k} className="flex items-center justify-between border-t border-border/50 pt-2 text-sm first:border-0 first:pt-0">
+          <div
+            key={r.k}
+            className="flex items-center justify-between border-t border-border/50 pt-2 text-sm first:border-0 first:pt-0"
+          >
             <span className="text-xs text-muted-foreground">{r.k}</span>
             <span className="font-mono font-medium text-foreground">
               {loading ? <span className="text-muted-foreground">…</span> : r.v}
@@ -559,7 +765,7 @@ function StatCard({
 /* ---------- Achievements ---------- */
 function Achievements() {
   return (
-    <Section id="achievements" eyebrow="05 / Achievements" title="Notable milestones">
+    <Section id="achievements" eyebrow="07 / Achievements & Leadership" title="Notable milestones">
       <ul className="grid gap-2 sm:grid-cols-2">
         {ACHIEVEMENTS.map((a) => (
           <li
@@ -578,11 +784,11 @@ function Achievements() {
 /* ---------- Resume ---------- */
 function Resume() {
   return (
-    <Section id="resume" eyebrow="06 / Resume" title="Full CV & details">
+    <Section id="resume" eyebrow="08 / Resume" title="Full CV & details">
       <div className="rounded-2xl border border-border/70 bg-surface/40 p-6">
         <p className="max-w-xl text-sm text-muted-foreground">
-          Generated from my LaTeX resume — education, projects, skills and competitive programming
-          history. Available as a preview, PDF download, or print-ready ATS version.
+          LaTeX resume covering education at IIIT Ranchi, internship at Amdox Technologies,
+          distributed systems &amp; AI projects, ICIIS 2026 research, and competitive programming.
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <a
@@ -610,12 +816,46 @@ function Resume() {
 /* ---------- Contact ---------- */
 function Contact() {
   return (
-    <Section id="contact" eyebrow="07 / Contact" title="Get in touch">
+    <Section id="contact" eyebrow="09 / Contact" title="Get in touch">
       <div className="grid gap-3 sm:grid-cols-2">
-        <ContactRow icon={<Mail size={14} />} label="Email" value={PROFILE.email} href={`mailto:${PROFILE.email}`} copy />
-        <ContactRow icon={<Linkedin size={14} />} label="LinkedIn" value="linkedin.com/in/pankaj2005" href={PROFILE.linkedin} />
-        <ContactRow icon={<Github size={14} />} label="GitHub" value={`github.com/${PROFILE.github}`} href={PROFILE.githubUrl} />
-        <ContactRow icon={<FileDown size={14} />} label="Resume" value="Google Drive" href={PROFILE.resumeUrl} />
+        <ContactRow
+          icon={<Mail size={14} />}
+          label="Email"
+          value={PROFILE.email}
+          href={`mailto:${PROFILE.email}`}
+          copy
+        />
+        <ContactRow
+          icon={<Phone size={14} />}
+          label="Phone"
+          value={PROFILE.phone}
+          href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+          copy
+        />
+        <ContactRow
+          icon={<Linkedin size={14} />}
+          label="LinkedIn"
+          value="linkedin.com/in/pankaj2005"
+          href={PROFILE.linkedin}
+        />
+        <ContactRow
+          icon={<Github size={14} />}
+          label="GitHub"
+          value={`github.com/${PROFILE.github}`}
+          href={PROFILE.githubUrl}
+        />
+        <ContactRow
+          icon={<Code2 size={14} />}
+          label="Coding Profiles"
+          value="codolio.com/profile/hunterx_15"
+          href={PROFILE.codolio}
+        />
+        <ContactRow
+          icon={<FileDown size={14} />}
+          label="Resume"
+          value="Google Drive PDF"
+          href={PROFILE.resumeUrl}
+        />
       </div>
     </Section>
   );
@@ -638,11 +878,13 @@ function ContactRow({
   return (
     <div className="flex items-center justify-between rounded-xl border border-border/70 bg-surface/50 px-4 py-3">
       <a href={href} target="_blank" rel="noreferrer" className="flex min-w-0 items-center gap-3">
-        <span className="grid h-8 w-8 place-items-center rounded-lg border border-border/60 bg-background/40 text-muted-foreground">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-border/60 bg-background/40 text-muted-foreground">
           {icon}
         </span>
         <span className="min-w-0">
-          <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">{label}</span>
+          <span className="block text-[11px] uppercase tracking-wider text-muted-foreground">
+            {label}
+          </span>
           <span className="block truncate font-mono text-sm text-foreground">{value}</span>
         </span>
       </a>
@@ -653,8 +895,8 @@ function ContactRow({
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
-          aria-label="Copy"
-          className="rounded-md border border-border/60 p-1.5 text-muted-foreground hover:text-foreground"
+          aria-label={`Copy ${label}`}
+          className="ml-2 shrink-0 rounded-md border border-border/60 p-1.5 text-muted-foreground hover:text-foreground"
         >
           {copied ? <Check size={13} /> : <Copy size={13} />}
         </button>
@@ -668,11 +910,14 @@ function Footer() {
   return (
     <footer className="border-t border-border/60">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6 py-6 text-xs text-muted-foreground sm:px-8">
-        <div>
-          © {new Date().getFullYear()} Pankaj Jangid 
-        </div>
+        <div>© {new Date().getFullYear()} Pankaj Jangid</div>
         <div className="font-mono">
-          Last updated {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          Last updated{" "}
+          {new Date().toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })}
         </div>
       </div>
     </footer>
